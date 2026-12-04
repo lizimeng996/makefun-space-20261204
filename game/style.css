@@ -1,0 +1,315 @@
+/* Starlight Prospector — dark space theme. */
+
+:root {
+  --bg: #05070f;
+  --panel: #0b1020;
+  --panel-edge: rgba(120, 150, 210, 0.18);
+  --ink: #dfe7f5;
+  --muted: #8493ad;
+  --gold: #ffd76a;
+  --warn: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 40%, #0a1124 0%, #05070f 70%);
+}
+
+#wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  min-height: 100vh;
+}
+
+#stage {
+  position: relative;
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+#game {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  background: #04060d;
+  border: 1px solid rgba(130, 160, 220, 0.25);
+  border-radius: 6px;
+  box-shadow:
+    0 0 24px rgba(90, 130, 220, 0.25),
+    0 0 60px rgba(70, 110, 200, 0.12),
+    inset 0 0 80px rgba(30, 50, 110, 0.25);
+}
+
+/* ---------- Side panel ---------- */
+
+#side {
+  width: 300px;
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(180deg, #0d1426 0%, var(--panel) 100%);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(70, 110, 200, 0.12);
+  line-height: 1.45;
+}
+
+.panel-section {
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(120, 150, 210, 0.12);
+}
+
+.panel-section:last-of-type {
+  border-bottom: none;
+}
+
+.panel-section h2 {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+#fuelbar {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(140, 170, 230, 0.22);
+  overflow: hidden;
+}
+
+#fuel {
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #3f7dff 0%, #7fd0ff 55%, #b9f2ff 100%);
+  box-shadow: 0 0 10px rgba(110, 190, 255, 0.55);
+  transition: width 0.15s linear, background 0.2s ease;
+}
+
+#fuel.low {
+  background: linear-gradient(90deg, #b3202c 0%, #ff5a4d 60%, #ff9d6b 100%);
+  box-shadow: 0 0 10px rgba(255, 90, 77, 0.6);
+}
+
+.cargo-line {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+
+.cargo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.cargo-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed rgba(120, 150, 210, 0.1);
+}
+
+.cargo-list li:last-child {
+  border-bottom: none;
+}
+
+.res-name {
+  color: var(--ink);
+}
+
+.res-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+#res-iron .res-count { color: #e08a52; }
+#res-ice .res-count { color: #8fd8ff; }
+#res-artifact .res-count { color: #ffd76a; }
+
+#scan-state {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 1.45em;
+}
+
+/* ---------- Discovery log ---------- */
+
+#log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#log li {
+  padding: 5px 8px;
+  border-left: 3px solid #6b7688;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 0 4px 4px 0;
+  color: #b9c3d6;
+  line-height: 1.4;
+}
+
+#log li.log-discovery {
+  border-left-color: var(--gold);
+  background: rgba(255, 215, 106, 0.07);
+  color: #f2e3b0;
+}
+
+#log li.log-warning {
+  border-left-color: var(--warn);
+  background: rgba(255, 107, 107, 0.08);
+  color: #ffc4c0;
+}
+
+#log li.log-info {
+  border-left-color: #6b7688;
+}
+
+#panel-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid rgba(120, 150, 210, 0.12);
+}
+
+/* ---------- Overlays ---------- */
+
+#title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(10, 16, 34, 0.72) 0%, rgba(4, 6, 13, 0.92) 75%);
+  border-radius: 6px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+#title h1 {
+  margin: 0;
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #eef4ff;
+  text-shadow:
+    0 0 18px rgba(120, 170, 255, 0.55),
+    0 0 46px rgba(90, 130, 255, 0.3);
+}
+
+#title .subtitle {
+  margin: 0;
+  font-size: 17px;
+  color: #9fb0cf;
+  letter-spacing: 0.04em;
+}
+
+#title .controls {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #7f8ea9;
+}
+
+#title .prompt {
+  margin: 10px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(255, 215, 106, 0.5);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 34px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #eef4ff;
+  background: rgba(8, 12, 26, 0.88);
+  border: 1px solid rgba(140, 170, 230, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(90, 130, 220, 0.35);
+  line-height: 1.4;
+  max-width: 70%;
+}
+
+#banner.win {
+  border-color: rgba(255, 215, 106, 0.6);
+  color: var(--gold);
+}
+
+#banner.lose {
+  border-color: rgba(255, 107, 107, 0.6);
+  color: #ffb3ab;
+}
+
+#warn {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffd9d4;
+  background: rgba(120, 24, 30, 0.82);
+  border: 1px solid rgba(255, 107, 107, 0.55);
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+[hidden] {
+  display: none !important;
+}
