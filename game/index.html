@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starlight Prospector</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div id="wrap">
+    <div id="stage">
+      <canvas id="game" width="1280" height="800"></canvas>
+
+      <div id="title">
+        <h1>Starlight Prospector</h1>
+        <p class="subtitle">Mine the drift. Fill the hold. Come home rich.</p>
+        <p class="controls">
+          WASD / arrows to thrust &middot; Space to scan
+          <br>E to mine &middot; R to restart
+        </p>
+        <p class="prompt">Press Enter to launch</p>
+      </div>
+
+      <div id="banner" hidden></div>
+      <div id="warn" hidden></div>
+    </div>
+
+    <aside id="side">
+      <section class="panel-section">
+        <h2>FUEL</h2>
+        <div id="fuelbar" class="track"><div id="fuel" class="fill"></div></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>CARGO</h2>
+        <p class="cargo-line"><span id="cargo-value">0</span> / <span id="cargo-target">500</span></p>
+        <ul class="cargo-list">
+          <li id="res-iron"><span class="res-name">Iron</span><span class="res-count">0</span></li>
+          <li id="res-ice"><span class="res-name">Ice Crystal</span><span class="res-count">0</span></li>
+          <li id="res-artifact"><span class="res-name">Ancient Artifact</span><span class="res-count">0</span></li>
+        </ul>
+      </section>
+
+      <section class="panel-section">
+        <h2>SCAN</h2>
+        <p id="scan-state">No scan yet</p>
+      </section>
+
+      <section class="panel-section">
+        <h2>DISCOVERY LOG</h2>
+        <ol id="log"></ol>
+      </section>
+
+      <footer id="panel-footer">
+        WASD / arrows thrust &middot; Space scan &middot; E mine &middot; R restart
+      </footer>
+    </aside>
+  </div>
+</body>
+</html>
